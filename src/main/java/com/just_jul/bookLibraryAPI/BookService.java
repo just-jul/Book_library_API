@@ -12,49 +12,36 @@ import java.util.List;
 public class BookService {
 
     private final HashMap<Long, Book> bookMap;
-    private final List<Book> bookList;
+    private long id = 1;
 
-    public BookService(HashMap<Long, Book> bookMap){
+    public BookService(){
         this.bookMap = new HashMap<>();
-
-        this.bookList = new ArrayList<>();
-
-        for(Book book : bookList){
-            bookMap.put(book.getId(), book);
-        }
     }
 
     public List<Book> getBookList(){
-        return this.bookList;
+        return new ArrayList<>(bookMap.values());
     }
     public Book getBook(Book book){
-        for(Book b : bookList){
-           if(b == book){
-               return b;
-           }
-        }
-        return null;
-    }
-    public Book getBookById(long id){
-        for(Book b : bookList){
-            if(b.getId() == id){
+        for(Book b : bookMap.values()){
+            if(b.equals(book)){
                 return b;
             }
         }
         return null;
     }
+    public Book getBookById(long id){
+        return bookMap.get(id);
+    }
     public Book addBook(Book book){
-        book.setId(idk);
+        book.setId(this.id++);
         bookMap.put(book.getId(), book);
         return book;
     }
-    public Book deleteBook(Book book){
+    public void deleteBook(Book book){
         bookMap.remove(book.getId());
-        return book;
     }
-    public Book deleteBookById(long id){
+    public void deleteBookById(long id){
         bookMap.remove(id);
-        return this.getBookById(id);
     }
 
     public Book updateBook(Book newBook, Long id){
@@ -74,6 +61,9 @@ public class BookService {
     }
     public Book markRead(long id, boolean isRead){
         Book b = bookMap.get(id);
+        if(b == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         b.setRead(isRead);
         return getBookById(id);
     }

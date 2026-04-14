@@ -2,7 +2,7 @@ package com.just_jul.bookLibraryAPI;
 
 public class Book {
 
-    private long id =0;
+    private long id;
     private String title;
     private String author;
     private String genre;
