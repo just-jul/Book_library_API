@@ -1,5 +1,6 @@
 package com.just_jul.bookLibraryAPI;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,8 +22,9 @@ public class BookController {
     }
     // adding a new book
     @PostMapping("/books")
+    // 201 code
     public ResponseEntity<Book> addBook(@RequestBody Book book){
-        return ResponseEntity.created(null).body(bookService.addBook(book));
+        return ResponseEntity.status(HttpStatus.CREATED).body(bookService.addBook(book));
     }
 
     @GetMapping("/books/{id}")
@@ -39,7 +41,7 @@ public class BookController {
     // delete book
     @DeleteMapping("/books/{id}")
     public ResponseEntity<Void> deleteBook(@PathVariable long id){
-        return ResponseEntity.ok(bookService.deleteBookById(id));
+        return ResponseEntity.noContent().build();
     }
 
     // mark book as read / unread
